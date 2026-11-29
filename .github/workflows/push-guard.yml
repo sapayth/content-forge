@@ -2,7 +2,7 @@
 # DESCRIPTION: Flags force-pushes, scans the pushed tree without running any repo code, opens an issue and fails.
 #
 # Install: save as .github/workflows/push-guard.yml in each repo. On its own it runs on every push
-# and PR, opens an issue on a force-push or a finding, and fails on a finding.
+# (PRs are gated through ci.yml), opens an issue on a force-push or a finding, and fails on a finding.
 #
 # To stop other workflows (builds, deploys) from running on an infected commit, call it as a job
 # in that workflow and make the jobs depend on it; `needs` only works within one workflow file:
@@ -20,7 +20,7 @@ name: Push guard
 on:
   push:
     branches: ['**']
-  pull_request:
+  # No pull_request trigger: ci.yml calls this on PRs to gate them, and PR runs never open issues.
   workflow_call:
     inputs:
       called:
