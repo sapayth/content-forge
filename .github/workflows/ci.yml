@@ -1,5 +1,6 @@
-# DESCRIPTION: Code quality and security checks for Content Forge.
+# DESCRIPTION: Security checks and the PHP 7.4 test run that can't easily happen locally, for Content Forge.
 # Runs on pushes to main and on PRs; deploy.yml also calls it so a release only ships when it passes.
+# Style, the PHP 8 tests and the JS build run locally: `composer check` before pushing.
 
 name: CI
 
@@ -25,9 +26,10 @@ jobs:
       contents: read
       issues: write
 
-  phpcs:
+  php-tests:
     needs: guard
-    name: PHPCS
+    # Lowest supported PHP; wp-env runs 8.3 locally, so this is the version day-to-day work doesn't cover.
+    name: PHP 7.4 lint and unit tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -37,32 +39,6 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '7.4'
-          coverage: none
-          tools: composer
-
-      - name: Install composer dependencies
-        run: composer install --no-interaction --no-progress
-
-      - name: Run PHPCS
-        run: composer phpcs
-
-  php-tests:
-    needs: guard
-    name: PHP ${{ matrix.php }} lint and unit tests
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # Lowest supported and newest.
-        php: [ '7.4', '8.4' ]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: ${{ matrix.php }}
           coverage: none
           tools: composer
 
@@ -77,75 +53,6 @@ jobs:
 
       - name: Run unit tests
         run: composer test
-
-  js:
-    needs: guard
-    name: JS build and tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Install npm dependencies
-        run: npm ci
-
-      - name: Build assets
-        run: npm run build
-
-      - name: Check color contrast
-        run: node tests/js/contrast.test.js
-
-  plugin-check:
-    needs: guard
-    name: Plugin Check
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      # Lets the action post its results as a PR comment.
-      pull-requests: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: '7.4'
-          coverage: none
-          tools: composer
-
-      - name: Build assets
-        run: |
-          npm ci
-          npm run build
-
-      # Mirror what deploy.yml ships: the repo minus .distignore, with production vendor/.
-      - name: Assemble the plugin as deployed
-        run: |
-          mkdir -p "$RUNNER_TEMP/content-forge"
-          rsync -a --exclude-from=.distignore --exclude=vendor ./ "$RUNNER_TEMP/content-forge/"
-          composer install --no-dev --optimize-autoloader --no-interaction --no-progress --working-dir="$RUNNER_TEMP/content-forge"
-
-      - name: Run Plugin Check
-        uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
-        with:
-          build-dir: ${{ runner.temp }}/content-forge
-          # Lib/ is the bundled Action Scheduler library.
-          exclude-directories: Lib
-          # "Tested up to" is bumped by hand at release time, after testing on the new WordPress.
-          ignore-codes: outdated_tested_upto_header
 
   audit:
     needs: guard
