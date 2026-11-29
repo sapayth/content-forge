@@ -42,6 +42,12 @@
         "phpcs": "phpcs --standard=phpcs.xml.dist --runtime-set ignore_warnings_on_exit 1",
         "phpcbf": "phpcbf --standard=phpcs.xml.dist",
         "test:unit": "phpunit --testsuite=unit",
-        "test": "@test:unit"
+        "test": "@test:unit",
+        "check": [
+            "@phpcs",
+            "@test",
+            "npm run build",
+            "node tests/js/contrast.test.js"
+        ]
     }
 }
