@@ -14,7 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Shows a dismissible admin notice on Content Forge pages, 24 hours after
- * activation, asking users for a 5-star review or a feature idea.
+ * activation, asking users for a review or a feature idea. Dismissal is
+ * stored per user; the legacy site-wide option is still honoured.
  *
  * @since 1.5.1
  */
@@ -70,7 +71,7 @@ class Review_Notice {
 			return;
 		}
 
-		if ( get_option( self::DISMISSED_OPTION ) ) {
+		if ( get_option( self::DISMISSED_OPTION ) || get_user_meta( get_current_user_id(), self::DISMISSED_OPTION, true ) ) {
 			return;
 		}
 
@@ -90,11 +91,11 @@ class Review_Notice {
 		<div class="notice notice-info is-dismissible cforge-review-notice">
 			<p>
 				<strong><?php esc_html_e( 'Enjoying Content Forge?', 'content-forge' ); ?></strong>
-				<?php esc_html_e( 'A quick 5-star review helps more people discover it. And if there\'s something you\'d love to see next, send us your idea.', 'content-forge' ); ?>
+				<?php esc_html_e( 'A quick review helps more people discover it. And if there\'s something you\'d love to see next, send us your idea.', 'content-forge' ); ?>
 			</p>
 			<p>
-				<a href="<?php echo esc_url( CFORGE_REVIEW_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary">
-					<?php esc_html_e( 'Leave a 5-star review', 'content-forge' ); ?>
+				<a href="<?php echo esc_url( CFORGE_REVIEW_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary cforge-review-link">
+					<?php esc_html_e( 'Leave a review', 'content-forge' ); ?>
 				</a>
 				<a href="<?php echo esc_url( CFORGE_FEATURE_REQUEST_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button button-secondary">
 					<?php esc_html_e( 'Suggest a feature', 'content-forge' ); ?>
@@ -108,13 +109,17 @@ class Review_Notice {
 				return;
 			}
 			notice.addEventListener('click', function (evt) {
-				if ( ! evt.target.classList.contains('notice-dismiss') ) {
+				var isReviewLink = !! evt.target.closest('.cforge-review-link');
+				if ( ! isReviewLink && ! evt.target.classList.contains('notice-dismiss') ) {
 					return;
+				}
+				if ( isReviewLink ) {
+					notice.remove();
 				}
 				var body = new FormData();
 				body.append('action', '<?php echo esc_js( self::DISMISS_ACTION ); ?>');
 				body.append('nonce', '<?php echo esc_js( $nonce ); ?>');
-				fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: body, credentials: 'same-origin' });
+				fetch('<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', { method: 'POST', body: body, credentials: 'same-origin', keepalive: true });
 			});
 		})();
 		</script>
@@ -138,7 +143,7 @@ class Review_Notice {
 			wp_send_json_error( null, 403 );
 		}
 
-		update_option( self::DISMISSED_OPTION, true, false );
+		update_user_meta( get_current_user_id(), self::DISMISSED_OPTION, 1 );
 		wp_send_json_success();
 	}
 }
