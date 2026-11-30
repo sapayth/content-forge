@@ -24,7 +24,7 @@ postcss.config.js
 release
 release.sh
 scripts
-src
+/src
 tailwind.config.js
 tests
 tools
