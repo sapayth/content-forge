@@ -784,7 +784,7 @@ function CptApp() {
 
 	return (
 		<>
-			<Header heading={__('Custom Post Types', 'content-forge')} />
+			<Header heading={__('Custom Post Types', 'content-forge')} videoKey={window.cforge?.woocommerce_active ? 'woocommerce-products' : ''} />
 			<div className="cforge-bg-white cforge-min-h-screen">
 				{view === 'list' ? (
 					<>

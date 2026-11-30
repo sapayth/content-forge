@@ -117,6 +117,14 @@ Autopilot auto-pauses after a configurable number of consecutive failures (defau
 
 Yes. Run one per category, niche, or author — they operate independently.
 
+== External services ==
+
+Content Forge shows "Watch how" links to tutorial videos. The list of links is a JSON file in a public GitHub repository, so new videos appear without a plugin update.
+
+Your server downloads this file from raw.githubusercontent.com when an administrator opens a Content Forge screen and the cached copy has expired (every 12 hours, or after 1 hour if the last download failed). No site or user data is added to the request. GitHub receives your server's IP address, as with any web request. Videos open on YouTube only when you click a link.
+
+This service is provided by GitHub: [terms of service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
 == Screenshots ==
 
 1. Dashboard: what you have generated, and one-click cleanup

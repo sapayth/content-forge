@@ -9,6 +9,7 @@ function SettingsApp() {
         <>
             <Header
                 heading={__('Settings', 'content-forge')}
+                videoKey="ai-settings"
             />
             <div className="cforge-bg-white cforge-min-h-screen">
                 <AISettings />

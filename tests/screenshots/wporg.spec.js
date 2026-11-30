@@ -92,23 +92,22 @@ test.describe( 'WordPress.org screenshots', () => {
 	} );
 } );
 
-// The original artwork: light grey canvas, navy lower-right half, title and caption top-left,
-// the screen as a white card that runs off the bottom edge.
+// Matches the banner (scripts/banner.py): slate gradient, lime brand mark, caption as the headline,
+// and the screen as a rounded card that runs off the bottom edge.
 async function frame( page, capture, caption, file ) {
 	await page.setViewportSize( { width: 1982, height: 1076 } );
 	await page.setContent( `<!doctype html><html><head><style>
 		* { margin: 0; box-sizing: border-box; }
 		html { overflow: hidden; }
-		body { width: 1982px; height: 1076px; overflow: hidden; position: relative; background: #dcdde0;
-			font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; }
-		.navy { position: absolute; inset: 0; background: #0a1323; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
-		h1 { position: absolute; left: 97px; top: 84px; font-size: 52px; font-weight: 400; color: #334155; }
-		p { position: absolute; left: 97px; top: 156px; font-size: 34px; color: #0b0f19; }
-		.card { position: absolute; left: 240px; top: 300px; width: 1500px; height: 776px; overflow: hidden; background: #fff; padding: 24px 24px 0;
-			box-shadow: 0 20px 60px rgba(10, 19, 35, .35); }
+		body { width: 1982px; height: 1076px; overflow: hidden; position: relative;
+			font-family: -apple-system, Inter, "Segoe UI", Roboto, sans-serif; text-align: center;
+			background: linear-gradient(135deg, #334155, #0f172a); }
+		h1 { position: absolute; left: 0; right: 0; top: 56px; font-size: 28px; font-weight: 600; color: #95be46; }
+		p { position: absolute; left: 0; right: 0; top: 112px; font-size: 48px; font-weight: 700; color: #fff; }
+		.card { position: absolute; left: 191px; top: 232px; width: 1600px; height: 844px; overflow: hidden; background: #fff;
+			border-radius: 20px 20px 0 0; box-shadow: 0 24px 80px rgba(2, 6, 23, .55); }
 		.card img { display: block; width: 100%; }
 	</style></head><body>
-		<div class="navy"></div>
 		<h1>Content Forge</h1>
 		<p>${ caption }</p>
 		<div class="card"><img src="data:image/png;base64,${ capture.toString( 'base64' ) }"></div>

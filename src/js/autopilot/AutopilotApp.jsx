@@ -40,6 +40,7 @@ export default function AutopilotApp() {
         <>
             <Header
                 heading={__('Autopilot', 'content-forge')}
+                videoKey="autopilot"
                 subheading={__('Schedule AI to generate posts on a cadence', 'content-forge')}
             />
             <div className="cforge-bg-white cforge-min-h-screen cforge-p-6">

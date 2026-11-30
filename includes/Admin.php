@@ -489,6 +489,7 @@ class Admin {
             [],
             CFORGE_VERSION
         );
+        $config['localize_data']['videos'] = Help_Videos::get();
         // Localize script with data
         wp_localize_script(
             $config['script_handle'],

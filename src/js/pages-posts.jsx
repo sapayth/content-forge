@@ -823,6 +823,7 @@ function PagesPostsApp() {
     <>
       <Header
           heading={__('Pages/Posts', 'content-forge')}
+          videoKey="pages-posts"
         />
         <div className="cforge-bg-white cforge-min-h-screen">
       
