@@ -23,7 +23,7 @@ class Help_Videos {
      *
      * A failed fetch is cached for a shorter time, so an unreachable host is not retried on every page load.
      *
-     * @since CFORGE_SINCE
+     * @since 1.9.0
      *
      * @return array<string, string>
      */
@@ -60,7 +60,7 @@ class Help_Videos {
     /**
      * Extract this plugin's valid links from the JSON file.
      *
-     * @since CFORGE_SINCE
+     * @since 1.9.0
      *
      * @param string $json Raw file contents.
      *

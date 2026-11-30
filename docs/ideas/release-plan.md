@@ -25,12 +25,13 @@ internal linking, content refresh) come last.
 | v1.6.0 | 2026-06-14 | Author modes (fixed or random pool), DeepSeek + Mistral providers, review notice |
 | v1.7.0 | 2026-08-17 | Taxonomy assignment, AI featured images for Autopilot, Dashboard page, edit/view row links, orphaned tracking-row cleanup |
 | v1.8.0 | 2026-10-27 | WP-CLI commands (generate, list, delete, status), featured images for generated products, Autopilot tone/length/theme fixes, current Google Gemini models |
+| v1.9.0 | 2026-11-30 | "Watch how" tutorial links, per-user review notice, missing library files restored in the release package |
 
 ---
 
 ## Next
 
-### Candidates for v1.9.0+
+### Candidates for v1.10.0+
 - **Autopilot for other post types** — pages, CPTs, products.
 - **OpenAI-compatible AI provider** — OpenRouter, Ollama / LM Studio and custom endpoints with a free-text model. Spec: [`docs/planning/openai-compatible-provider-plan.md`](../planning/openai-compatible-provider-plan.md)
 - **Multilingual generation** — posts and terms per language, linked as WPML / Polylang translations. Spec: [`docs/planning/multilingual-plan.md`](../planning/multilingual-plan.md)
@@ -38,7 +39,7 @@ internal linking, content refresh) come last.
 - **Advanced filtering & search** in the generated-content list views.
 - **Multisite support** (network-wide generation).
 - **Performance stress-test mode** (10k+ items).
-- **Advanced analytics**, **GDPR tooling**, **video tutorials & in-app help**.
+- **Advanced analytics**, **GDPR tooling**.
 - **Internal linking** — cross-link Autopilot posts to existing site content. *(Blocked: SEO-driven, comes last.)*
 - **SEO meta for Autopilot posts** — populate Yoast / Rank Math title and description fields. *(Blocked: the very last feature.)*
 
