@@ -2,6 +2,7 @@
  * WordPress dependencies
  */
 import { __ } from '@wordpress/i18n';
+import WatchHow from './WatchHow';
 
 /**
  * Header component
@@ -11,9 +12,10 @@ import { __ } from '@wordpress/i18n';
  * @param {string} props.heading - Main heading
  * @param {string} props.subheading - Subheading text
  * @param {Function} props.onAddNew - Add new button handler
+ * @param {string} props.videoKey - Key of this screen's tutorial video
  * @return {JSX.Element} The Header component.
  */
-const Header = ({heading = '', subheading = '' }) => {
+const Header = ({heading = '', subheading = '', videoKey = '' }) => {
     const version = cforge.pluginVersion || '';
     return (
         <div className="cforge-bg-primary cforge-text-white cforge-p-6">
@@ -39,6 +41,7 @@ const Header = ({heading = '', subheading = '' }) => {
                             {subheading}
                         </p>
                     </div>
+                    <WatchHow videoKey={videoKey} />
                 </div>
                 <div className="cforge-flex cforge-items-center cforge-gap-2">
                     <a

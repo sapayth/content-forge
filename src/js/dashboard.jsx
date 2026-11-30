@@ -78,6 +78,7 @@ function DashboardApp() {
         <>
             <Header
                 heading={__('Dashboard', 'content-forge')}
+                videoKey="dashboard"
                 subheading={
                     isEmpty
                         ? __("Let's generate your first batch of content.", 'content-forge')

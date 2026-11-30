@@ -297,6 +297,7 @@ function CommentsApp() {
     <>
     <Header
         heading={__('Comments', 'content-forge')}
+        videoKey="comments"
       />
       <div className="cforge-bg-white cforge-min-h-screen">
       {view === 'list' && (

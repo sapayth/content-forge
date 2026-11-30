@@ -282,6 +282,7 @@ function UsersApp() {
         <div className="cforge-bg-white cforge-min-h-screen">
             <Header
                 heading={__('Users', 'content-forge')}
+                videoKey="users"
             />
             {view === 'list' && (
                 <>

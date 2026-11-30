@@ -284,6 +284,7 @@ function TaxonomiesApp() {
         <>
         <Header
             heading={__('Taxonomies', 'content-forge')}
+            videoKey="taxonomies"
         />
         <div className="cforge-bg-white cforge-min-h-screen">
             {view === 'list' && (
