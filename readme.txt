@@ -4,13 +4,15 @@ Tags: ai content generator, autopilot, scheduled posts, dummy content, testing
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Generate WordPress content with or without AI. Schedule AI posts via Autopilot, or instantly create dummy posts, users, comments, pages.
 
 == Description ==
+
+https://www.youtube.com/watch?v=VFADM9cgPH4
 
 Content Forge is a free WordPress plugin that works two ways — with AI or without. The built-in traditional generator instantly creates dummy posts, pages, users, comments, and taxonomies for development, testing, and demos, no API key required. Or connect an AI provider (OpenAI, Anthropic, or Google) to generate real, contextually relevant posts on demand — and let Autopilot schedule those AI posts to run automatically on the cadence you choose. Use either mode standalone, or mix both in the same workflow.
 
@@ -137,6 +139,12 @@ This service is provided by GitHub: [terms of service](https://docs.github.com/e
 
 == Changelog ==
 
+= 1.9.0 30-11-2026 =
+* New - "Watch how" links to tutorial videos on plugin screens
+* Fix - Missing library files in the plugin package caused PHP warnings
+* Fix - Dismissing the review notice now applies per user
+* Enhancement - The review notice no longer asks for a 5-star rating
+
 = 1.8.0 27-10-2026 =
 * New - WP-CLI commands to generate, list and delete content
 * New - Featured images for generated products
@@ -204,6 +212,9 @@ New - Autopilot — set it once, and your posts generate themselves on schedule
 * Enhancement – Content formatting for both Block and Classic editors
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Adds "Watch how" tutorial links and fixes library files that were missing from the plugin package.
 
 = 1.8.0 =
 Adds WP-CLI commands and product featured images, and fixes several Autopilot and Google AI issues.
